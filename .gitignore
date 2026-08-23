@@ -1,0 +1,9 @@
+.env
+credentials/
+temp_files/
+venv/
+chroma_db/
+*.db
+__pycache__/
+*.pyc
+.vscode/
