@@ -10,7 +10,7 @@ from vectorstore.chroma_store import get_vector_store
 # ==================================================
 
 # Final chunks returned to RAG
-DEFAULT_TOP_K = 5
+DEFAULT_TOP_K = 7
 
 # MMR first fetches a larger candidate pool
 MMR_FETCH_K = 20

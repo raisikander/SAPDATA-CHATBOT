@@ -127,6 +127,21 @@ Use document for ANY request related to:
 - workflows
 - any information stored inside documents
 
+Informational questions about a document/SAP topic are DOCUMENT
+questions, including common forms such as:
+- What is X?
+- What are X?
+- Explain X.
+- Tell me about X.
+- Describe X.
+- What does X mean?
+- Give me information about X.
+
+If the question appears to ask for information that could be contained
+in the selected SAP documents, classify it as document even when the
+question does not explicitly contain words such as "document", "file",
+"section", or "module".
+
 The document may contain ANY custom field name.
 Never assume a fixed metadata schema.
 
@@ -1020,6 +1035,40 @@ def detect_request_type(
         for signal in programming_signals
     ):
         return "out_of_scope"
+
+    # --------------------------------------------------
+    # GENERIC INFORMATIONAL QUESTION SIGNALS
+    #
+    # Questions such as "What is X?" or "Tell me about X"
+    # are document questions when they are not conversation
+    # or programming requests. Route them to retrieval instead
+    # of depending on the LLM router to recognize the intent.
+    # --------------------------------------------------
+
+    informational_prefixes = (
+        "what is ",
+    "what's ",
+    "whats ",
+    "what’s ",
+    "what are ",
+    "what're ",
+    "whats ",
+    "explain ",
+    "tell me about ",
+    "tell me ",
+    "describe ",
+    "what does ",
+    "what do ",
+    "give me information about ",
+    "give me details about ",
+    "can you explain ",
+    "can you tell me about ",
+    "could you explain ",
+    "could you tell me about ",
+    )
+
+    if text.startswith(informational_prefixes):
+        return "document"
 
     document_terms = {
         "section",

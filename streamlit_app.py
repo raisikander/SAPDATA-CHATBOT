@@ -6,12 +6,10 @@ import streamlit as st
 from database.database import SessionLocal
 from database.models import ChatSession
 from drive.folder_manager import list_main_folders
-
 from memory.session_memory import (
     create_session,
     get_chat_history,
 )
-
 from rag.rag_chain import generate_rag_answer
 
 
@@ -132,15 +130,10 @@ section[data-testid="stSidebar"] > div::-webkit-scrollbar-thumb:hover {
 section[data-testid="stSidebar"] .stButton button {
     width: 100%;
     min-height: 44px;
-
     border-radius: 10px;
-
     border: 1px solid #334155;
-
     background: #1e293b;
-
     color: white !important;
-
     transition: 0.2s ease;
 }
 
@@ -186,13 +179,9 @@ div[data-baseweb="select"] span {
 
 [data-testid="stChatMessage"] {
     background: white;
-
     border: 1px solid #e2e8f0;
-
     border-radius: 16px;
-
     margin-bottom: 12px;
-
     box-shadow:
         0 3px 12px
         rgba(15, 23, 42, 0.04);
@@ -207,33 +196,51 @@ div[data-baseweb="select"] span {
 
 
 /* ==================================================
-   CHAT INPUT
+   CHAT INPUT - CLEAN MODERN
    ================================================== */
 
 [data-testid="stChatInput"] {
     background: white !important;
-
-    border:
-        1px solid #cbd5e1 !important;
-
-    border-radius: 16px !important;
-
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 18px !important;
     box-shadow:
-        0 7px 24px
-        rgba(15, 23, 42, 0.08);
+        0 8px 28px
+        rgba(15, 23, 42, 0.10);
+    padding: 4px !important;
+    transition: all 0.2s ease;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: #3b82f6 !important;
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.12),
+        0 8px 28px rgba(15, 23, 42, 0.10);
 }
 
 [data-testid="stChatInput"] textarea {
     background: white !important;
-
     color: #0f172a !important;
-
-    caret-color: #0f172a !important;
+    caret-color: #2563eb !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    padding: 12px 14px !important;
 }
 
-[data-testid="stChatInput"]
-textarea::placeholder {
+[data-testid="stChatInput"] textarea::placeholder {
     color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stChatInput"] button {
+    background: #2563eb !important;
+    border-radius: 12px !important;
+    margin-right: 6px !important;
+    transition: 0.2s ease;
+}
+
+[data-testid="stChatInput"] button:hover {
+    background: #1d4ed8 !important;
+    transform: translateY(-1px);
 }
 
 
@@ -243,12 +250,9 @@ textarea::placeholder {
 
 [data-testid="stMetric"] {
     background: #f8fafc;
-
     border:
         1px solid #e2e8f0;
-
     padding: 14px;
-
     border-radius: 12px;
 }
 
@@ -258,7 +262,6 @@ textarea::placeholder {
 
 [data-testid="stMetricValue"] {
     color: #0f172a;
-
     font-size: 18px;
 }
 
@@ -269,21 +272,17 @@ textarea::placeholder {
 
 [data-testid="stChatMessage"] table {
     width: 100%;
-
     border-collapse: collapse;
 }
 
 [data-testid="stChatMessage"] th {
     background: #f1f5f9;
-
     color: #0f172a !important;
-
     padding: 9px;
 }
 
 [data-testid="stChatMessage"] td {
     color: #0f172a !important;
-
     padding: 9px;
 }
 
@@ -297,11 +296,15 @@ hr {
 }
 
 
-/* FINAL UI POLISH */
+/* ==================================================
+   FINAL UI POLISH
+   ================================================== */
+
 .block-container {
     max-width: 1180px;
     padding-top: 1.15rem;
 }
+
 .sap-module-badge {
     display: inline-flex;
     align-items: center;
@@ -315,9 +318,11 @@ hr {
     font-weight: 700;
     font-size: 0.95rem;
 }
+
 [data-testid="stMetric"] {
     min-height: 92px;
 }
+
 section[data-testid="stSidebar"] .stButton button {
     text-align: left;
 }
@@ -353,7 +358,6 @@ if "pending_module_selector" not in st.session_state:
 def get_available_modules():
 
     try:
-
         folders = list_main_folders()
 
         modules = [
@@ -387,7 +391,6 @@ def get_all_sessions():
     db = SessionLocal()
 
     try:
-
         sessions = (
             db.query(ChatSession)
             .order_by(
@@ -404,6 +407,7 @@ def get_all_sessions():
                 "selected_module":
                     session.selected_module,
             }
+
             for session in sessions
         ]
 
@@ -418,7 +422,6 @@ def get_session_module(
     db = SessionLocal()
 
     try:
-
         session = (
             db.query(ChatSession)
             .filter(
@@ -445,6 +448,7 @@ def get_session_title(
     session_id: str,
     module_name: str,
 ):
+
     """Prefer a meaningful user question over a trivial greeting."""
 
     history = get_chat_history(
@@ -453,8 +457,14 @@ def get_session_title(
     )
 
     trivial_messages = {
-        "hi", "hello", "hey", "salam", "aoa",
-        "assalamualaikum", "thanks", "thank you",
+        "hi",
+        "hello",
+        "hey",
+        "salam",
+        "aoa",
+        "assalamualaikum",
+        "thanks",
+        "thank you",
     }
 
     fallback_text = None
@@ -518,15 +528,9 @@ def start_new_session(
 def load_existing_session(
     session_id: str,
 ):
+
     """
     Loads an existing isolated chat session.
-
-    The selectbox widget uses key="module_selector".
-    We must not modify that widget key after it has been
-    instantiated in the current Streamlit run.
-
-    Therefore, the module to restore is stored temporarily
-    and applied before the selectbox is created on rerun.
     """
 
     module_name = get_session_module(
@@ -558,7 +562,6 @@ def extract_answer_fields(
 ):
 
     fields = []
-
     body_lines = []
 
     for line in answer.splitlines():
@@ -571,7 +574,7 @@ def extract_answer_fields(
         # ------------------------------------------
 
         match = re.match(
-            r"^\*\*([^*:\n]{1,60}):\*\*\s*(.+)$",
+            r"^\*\*([^\*:\n]{1,60}):\*\*\s*(.+)$",
             stripped,
         )
 
@@ -599,8 +602,6 @@ def extract_answer_fields(
                 .strip()
             )
 
-            # Do not turn section/hierarchy labels into
-            # repeated DOCUMENT INFORMATION metric cards.
             normalized_label = (
                 label
                 .strip()
@@ -618,7 +619,9 @@ def extract_answer_fields(
             }
 
             if normalized_label in hidden_ui_fields:
+
                 body_lines.append(line)
+
                 continue
 
             if (
@@ -635,9 +638,7 @@ def extract_answer_fields(
 
                 continue
 
-        body_lines.append(
-            line
-        )
+        body_lines.append(line)
 
     body = (
         "\n".join(
@@ -731,32 +732,49 @@ def render_assistant_answer(
         )
 
 
-
 # ==================================================
 # RENDER SOURCES
 # ==================================================
 
 def render_sources(sources):
+
     """Display source files returned by the existing RAG backend."""
 
     if not sources:
         return
 
     cleaned_sources = []
+
     seen = set()
 
     for source in sources:
 
-        file_name = source.get("file_name") or "Unknown File"
-        subfolder_path = source.get("subfolder_path") or ""
+        file_name = (
+            source.get("file_name")
+            or "Unknown File"
+        )
 
-        key = (file_name, subfolder_path)
+        subfolder_path = (
+            source.get("subfolder_path")
+            or ""
+        )
+
+        key = (
+            file_name,
+            subfolder_path
+        )
 
         if key in seen:
             continue
 
         seen.add(key)
-        cleaned_sources.append((file_name, subfolder_path))
+
+        cleaned_sources.append(
+            (
+                file_name,
+                subfolder_path
+            )
+        )
 
     if not cleaned_sources:
         return
@@ -768,10 +786,15 @@ def render_sources(sources):
 
         for file_name, subfolder_path in cleaned_sources:
 
-            st.markdown(f"📄 `{file_name}`")
+            st.markdown(
+                f"📄 `{file_name}`"
+            )
 
             if subfolder_path:
-                st.caption(subfolder_path)
+
+                st.caption(
+                    subfolder_path
+                )
 
 
 # ==================================================
@@ -805,6 +828,7 @@ with st.sidebar:
 
     # Restore the module of an opened historical session
     # BEFORE the selectbox widget is instantiated.
+
     pending_module = (
         st.session_state.pending_module_selector
     )
@@ -813,6 +837,7 @@ with st.sidebar:
         pending_module
         and pending_module in modules
     ):
+
         st.session_state.module_selector = (
             pending_module
         )
@@ -823,6 +848,7 @@ with st.sidebar:
         st.session_state.module_selector
         not in modules
     ):
+
         st.session_state.module_selector = (
             modules[0]
         )
@@ -837,6 +863,7 @@ with st.sidebar:
         st.session_state.active_session_id
         is None
     ):
+
         st.session_state.active_module = (
             module_selector_value
         )
@@ -880,7 +907,6 @@ with st.sidebar:
             "No conversations yet."
         )
 
-
     for session in sessions:
 
         current_session_id = (
@@ -899,7 +925,6 @@ with st.sidebar:
                 module_name,
         )
 
-
         if (
             current_session_id
             == st.session_state.active_session_id
@@ -909,7 +934,6 @@ with st.sidebar:
                 "● "
                 + title
             )
-
 
         if st.button(
             title,
@@ -947,7 +971,6 @@ with st.container(
         vertical_alignment="center",
     )
 
-
     with left:
 
         st.title(
@@ -958,7 +981,6 @@ with st.container(
             "Search, understand and explore "
             "your SAP project documents."
         )
-
 
     with right:
 
@@ -1053,7 +1075,6 @@ for item in history:
         "message"
     ]
 
-
     if role == "user":
 
         with st.chat_message(
@@ -1064,7 +1085,6 @@ for item in history:
             st.markdown(
                 message
             )
-
 
     elif role == "assistant":
 
@@ -1110,12 +1130,12 @@ if question:
     # ----------------------------------------------
     # UNIFIED BACKEND ROUTING
     # ----------------------------------------------
+
     # rag_chain.py is the single source of truth for:
     # - greetings
     # - conversation memory
     # - document questions
     # - out-of-scope requests
-    # ----------------------------------------------
 
     with st.chat_message(
         "assistant",
@@ -1153,6 +1173,7 @@ if question:
                 )
 
                 if query_type == "document":
+
                     render_sources(
                         result.get(
                             "sources",
@@ -1165,7 +1186,9 @@ if question:
                 print(
                     "\n========== STREAMLIT BACKEND ERROR =========="
                 )
+
                 traceback.print_exc()
+
                 print(
                     "=============================================\n"
                 )
